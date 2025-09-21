@@ -1,0 +1,488 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(120deg, #1c88e0 0%, #055583 100%);
+    min-height: 100vh;
+    background-attachment: fixed;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 48px;
+    backdrop-filter: blur(6px);
+    height: 100px;
+}
+
+.logo {
+    height: 250px;
+    border-radius: 14px;
+    padding: 6px 12px;
+    transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+    object-fit: contain;
+    margin-right: 18px;
+}
+
+.logo:hover {
+    transform: scale(1.08) rotate(-2deg);
+    filter: brightness(1.15);
+}
+
+nav a {
+    margin-left: 32px;
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+    position: relative;
+    transition: color 0.2s;
+    display: inline-block;
+}
+
+nav a::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 2px;
+    background: #ffb300;
+    transition: width 0.3s;
+    border-radius: 2px;
+    margin-top: 2px;
+}
+
+nav a:hover {
+    color: #ffb300;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+.hero {
+    max-width: 700px;
+    margin: 56px auto 0 auto;
+    margin-top: 10px;
+    padding: 56px 32px 48px 32px;
+    color: #fff;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.10);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(255, 255, 255, 0.18);
+    animation: fadeIn 1.2s, shadowPulse 3s infinite alternate;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shadowPulse {
+    0% {
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+    }
+
+    100% {
+        box-shadow: 0 16px 48px rgba(28, 136, 224, 0.22);
+    }
+}
+
+.hero-content h1 {
+    font-size: 2.7rem;
+    font-weight: bold;
+    margin-bottom: 18px;
+    margin-top: 20px;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 12px rgba(28, 136, 224, 0.18);
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.hero-content p {
+    font-size: 1.25rem;
+    margin-bottom: 0;
+    line-height: 1.6;
+    color: #eaf6ff;
+    text-shadow: 0 1px 6px rgba(28, 136, 224, 0.10);
+}
+
+.btn-fixo {
+    position: absolute;
+    left: 50%;
+    bottom: 32px;
+    transform: translateX(-50%);
+    z-index: 1000;
+    text-decoration: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #ffb300 0%, #ff8c00 100%);
+    color: #222;
+    padding: 18px 40px;
+    font-weight: bold;
+    font-size: 1.15rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+    border: none;
+    outline: none;
+    cursor: pointer;
+    transition: background 0.25s, transform 0.18s, box-shadow 0.18s;
+    letter-spacing: 0.5px;
+    filter: drop-shadow(0 2px 8px rgba(255, 179, 0, 0.10));
+    animation: btnPop 1.2s;
+    overflow: hidden;
+}
+
+@keyframes btnPop {
+    0% {
+        transform: translateX(-50%) scale(0.8);
+    }
+
+    80% {
+        transform: translateX(-50%) scale(1.08);
+    }
+
+    100% {
+        transform: translateX(-50%) scale(1);
+    }
+}
+
+.btn-fixo::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(120deg, transparent 60%, #fff8 100%);
+    transform: rotate(25deg);
+    animation: shine 2.5s infinite;
+    pointer-events: none;
+}
+
+@keyframes shine {
+    0% {
+        left: -50%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+.btn-fixo:hover {
+    background: linear-gradient(90deg, #ff8c00 0%, #ffb300 100%);
+    color: #fff;
+    transform: translateX(-50%) scale(1.06);
+    box-shadow: 0 12px 36px rgba(255, 179, 0, 0.18);
+}
+
+/* Rolagem suave */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Seção Projeto */
+#projeto {
+    padding: 160px 20px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+#projeto h2 {
+    font-size: 1.8em;
+    margin-top: 114;
+
+    color: #ffffff;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 34px 0;
+}
+
+.card {
+    background: linear-gradient(135deg, #ffffffcc 60%, #e3f0fa 100%);
+    border-radius: 18px;
+    padding: 32px 28px 28px 28px;
+    box-shadow: 0 6px 32px rgba(28, 136, 224, 0.10), 0 1.5px 8px rgba(28, 136, 224, 0.07);
+    transition: transform 0.25s cubic-bezier(.4, 2, .6, 1), box-shadow 0.25s;
+    border: 1.5px solid #e0e7ef;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 12px 36px rgba(28, 136, 224, 0.18), 0 2px 12px rgba(255, 179, 0, 0.10);
+}
+
+.card h3 {
+    color: #003366;
+    margin-bottom: 12px;
+    font-size: 1.25em;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.card p {
+    font-size: 1.05em;
+    color: #333;
+    line-height: 1.6;
+    margin: 0;
+}
+
+#oque {
+    padding-top: 80px;
+    margin-bottom: 120px;
+}
+
+#oque h2 {
+    color: #fff;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+    text-align: center;
+}
+.instagram-cta {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 20px 30px;
+    background: rgba(255, 255, 255, 0.15); /* amarelo suave */
+    border-radius: 20px;
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #ffae00; /* amarelo */
+    box-shadow: 0 6px 20px rgba(255, 179, 0, 0.25);
+    backdrop-filter: blur(8px);
+    transition: box-shadow 0.3s ease;
+}
+
+.instagram-cta:hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+.instagram-cta a {
+    color: #222;
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.instagram-cta a:hover {
+    color: #03a3ff; /* um tom de azul do seu gradiente */
+    border-color: #055583;
+}
+
+
+/* Responsivo para tablets */
+@media (max-width: 1024px) {
+    header {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        height: auto;
+    }
+
+    .btn-fixo {
+        display: none !important;
+    }
+
+    .logo {
+        height: 180px;
+        margin-bottom: 16px;
+    }
+
+    nav a {
+        font-size: 1rem;
+        margin-left: 12px; /* ajustado */
+    }
+
+    .hero {
+        max-width: 90%;
+        padding: 32px 16px; /* ajustado */
+        font-size: 1rem;
+    }
+
+    .hero-content h1 {
+        font-size: 1.8rem; /* ajustado */
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+    }
+
+    #projeto {
+        padding: 120px 20px;
+    }
+
+    #projeto h2 {
+        font-size: 1.6em;
+    }
+
+    .cards {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+    }
+
+    .card {
+        padding: 24px 20px;
+    }
+
+    #oque {
+        padding-top: 60px;
+        margin-bottom: 80px;
+    }
+
+    #oque h2 {
+        font-size: 1.6em;
+    }
+}
+
+/* Responsivo celulares grandes / tablets pequenos */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+        height: auto;
+    }
+
+    .logo {
+        height: 150px;
+        margin-bottom: 12px;
+    }
+
+    nav a {
+        font-size: 0.9rem;
+        margin-left: 8px; /* ajustado */
+    }
+
+    .hero {
+        max-width: 95%;
+        padding: 30px 15px;
+    }
+
+    .hero-content h1 {
+        font-size: 1.6rem; /* ajustado */
+    }
+
+    .hero-content p {
+        font-size: 0.9rem;
+    }
+
+    .btn-fixo {
+        display: none !important;
+    }
+
+    #projeto {
+        padding: 100px 15px;
+        margin-top: 140px; /* ajustado */
+    }
+
+    #projeto h2 {
+        font-size: 1.4em;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .card {
+        padding: 16px 12px; /* ajustado */
+    }
+
+    #oque {
+        padding-top: 50px;
+        margin-bottom: 60px;
+    }
+
+    #oque h2 {
+        font-size: 1.4em;
+    }
+}
+
+/* Responsivo celulares pequenos */
+@media (max-width: 480px) {
+    header {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 0px;
+        height: auto;
+    }
+
+    .logo {
+        height: 150px;
+        margin-bottom: 8px;
+        margin-right: 20px;
+    }
+
+    nav a {
+        font-size: 0.95rem; /* ajustado */
+        margin-left: 6px; /* ajustado */
+    }
+
+    .hero {
+        max-width: 98%;
+        padding: 20px 10px;
+        margin-top: 40px;
+    }
+
+    .hero-content h1 {
+        font-size: 1.5rem;
+    }
+
+    .hero-content p {
+        font-size: 0.8rem; /* ajustado */
+    }
+
+    .btn-fixo {
+        display: none !important;
+    }
+
+    #projeto {
+        padding: 80px 10px;
+    }
+
+    #projeto h2 {
+        font-size: 1.2em;
+        margin-top: 220px; /* ajustado */
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .card {
+        padding: 16px 10px;
+    }
+
+    #oque {
+        padding-top: 30px; /* ajustado */
+        margin-bottom: 40px;
+    }
+
+    #oque h2 {
+        font-size: 1.2em;
+    }
+}
